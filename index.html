@@ -52,6 +52,20 @@ main{padding:12px 14px;max-width:1100px;margin:0 auto}
 .sh .x{margin-left:auto;border:none;background:var(--pink);width:34px;height:34px;border-radius:50%;font-size:18px;flex:0 0 auto}
 .sh img.big{width:88px;height:88px;border-radius:14px;object-fit:cover;background:var(--pink);flex:0 0 auto}
 .sc{overflow-y:auto;padding:0 16px 16px}
+.gal{margin:0 0 8px}
+.gmain{position:relative;aspect-ratio:1/1;max-height:46vh;width:100%;border-radius:16px;overflow:hidden;background:var(--pink);display:flex;align-items:center;justify-content:center}
+.gmain img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.gmain .gl{position:absolute;left:8px;bottom:8px;background:#fffd;color:var(--ink);font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;max-width:80%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gmain .gn{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:none;background:#fffd;font-size:18px;box-shadow:0 1px 6px #0003}
+.gthumbs{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px}
+.gthumbs button{flex:0 0 auto;width:58px;padding:0;border:2px solid transparent;border-radius:10px;background:none;overflow:hidden;text-align:center}
+.gthumbs button.on{border-color:var(--blueD)}
+.gthumbs img{display:block;width:100%;height:58px;object-fit:cover;background:var(--pink)}
+.gthumbs small{display:block;font-size:10px;line-height:1.2;padding:2px 1px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vr .vf{width:46px;height:46px;border-radius:10px;object-fit:cover;border:1px solid var(--line);flex:0 0 auto;padding:0;background:var(--pink)}
+#ovZ{background:#000d;z-index:60}
+#ovZ img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;object-fit:contain}
+#ovZ .x{position:absolute;right:12px;top:12px;border:none;background:#fff;width:38px;height:38px;border-radius:50%;font-size:20px}
 .vs{border-top:1px solid var(--line)}
 .vr{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
 .vr .t{flex:1;min-width:0;overflow-wrap:anywhere}
@@ -92,7 +106,9 @@ input.nama{width:100%;padding:10px 12px;border:1px solid var(--line);border-radi
 
 <div id="bar"><button onclick="bukaKeranjang()"><span id="barN">Keranjang</span><span id="barT"></span></button></div>
 
-<div class="ov" id="ovP" onclick="if(event.target===this)tutup('ovP')"><div class="sheet"><div class="sh"><img class="big" id="pFoto" alt=""><div style="min-width:0"><b id="pNama" style="font-size:17px;overflow-wrap:anywhere"></b><div class="kt" id="pKat"></div><div class="pr" id="pHarga"></div></div><button class="x" onclick="tutup('ovP')" aria-label="Tutup">×</button></div><div class="sc" id="pIsi"></div></div></div>
+<div class="ov" id="ovP" onclick="if(event.target===this)tutup('ovP')"><div class="sheet"><div class="sh"><div style="min-width:0"><b id="pNama" style="font-size:17px;overflow-wrap:anywhere"></b><div class="kt" id="pKat"></div><div class="pr" id="pHarga"></div></div><button class="x" onclick="tutup('ovP')" aria-label="Tutup">×</button></div><div class="sc"><div class="gal" id="pGal"></div><div id="pIsi"></div></div></div></div>
+
+<div class="ov" id="ovZ" onclick="tutup('ovZ')"><button class="x" aria-label="Tutup">×</button><img id="zFoto" alt=""></div>
 
 <div class="ov" id="ovK" onclick="if(event.target===this)tutup('ovK')"><div class="sheet"><div class="sh"><b style="font-size:18px">Keranjang</b><button class="x" onclick="tutup('ovK')" aria-label="Tutup">×</button></div><div class="sc" id="kIsi"></div></div></div>
 
@@ -190,14 +206,32 @@ function render() {
 }
 
 // ---------- detail produk ----------
-let pid = null, vq = '';
+let pid = null, vq = '', gal = [], gi = 0;
+function renderGal() {
+  const el = $('#pGal');
+  if (!gal.length) { el.innerHTML = ''; return; }
+  const g = gal[gi], n = gal.length;
+  el.innerHTML = '<div class="gmain" id="gMain"><img src="' + fotoUrl(g.id, 800) + '" alt="" onclick="zoom()" onerror="this.style.opacity=.2">' +
+    (g.l ? '<span class="gl">Varian ' + esc(g.l) + '</span>' : '') +
+    (n > 1 ? '<button class="gn" style="left:8px" onclick="geser(-1)" aria-label="Foto sebelumnya">‹</button><button class="gn" style="right:8px" onclick="geser(1)" aria-label="Foto berikutnya">›</button>' : '') + '</div>' +
+    (n > 1 ? '<div class="gthumbs">' + gal.map((x, i) => '<button class="' + (i === gi ? 'on' : '') + '" onclick="fotoKe(' + i + ')"><img src="' + fotoUrl(x.id, 120) + '" alt="" loading="lazy">' + (x.l ? '<small>' + esc(x.l) + '</small>' : '') + '</button>').join('') + '</div>' : '');
+  // geser dengan jari
+  const m = $('#gMain'); let x0 = null;
+  m.ontouchstart = e => { x0 = e.touches[0].clientX; };
+  m.ontouchend = e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) geser(dx < 0 ? 1 : -1); };
+}
+function fotoKe(i) { gi = i; renderGal(); }
+function geser(d) { gi = (gi + d + gal.length) % gal.length; renderGal(); }
+function zoom() { if (!gal.length) return; $('#zFoto').src = fotoUrl(gal[gi].id, 1400); $('#ovZ').classList.add('on'); }
+function fotoVarian(vr) { const i = gal.findIndex(x => x.l === vr); if (i >= 0) { gi = i; renderGal(); $('#pGal').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }
 function buka(id) {
   const p = byId[id]; if (!p) return;
   pid = id; vq = '';
   $('#pNama').textContent = p.n; $('#pKat').textContent = p.k || ''; $('#pHarga').textContent = hargaTxt(p);
-  const im = $('#pFoto');
-  im.style.display = ''; im.onerror = () => { im.style.display = 'none'; };
-  im.src = p.f ? fotoUrl(p.f, 300) : ''; if (!p.f) im.style.display = 'none';
+  gal = (p.g || []).map(id => ({ id: id, l: '' })).concat(Object.keys(p.vf || {}).map(n => ({ id: p.vf[n], l: n })));
+  if (!gal.length && p.f) gal = [{ id: p.f, l: '' }];
+  gi = 0; renderGal();
+  $('#pIsi').parentNode.scrollTop = 0;
   renderVarian();
   $('#ovP').classList.add('on');
 }
@@ -222,7 +256,8 @@ function baris(p, vr, stok, harga) {
   const a = esc(p.i).replace(/'/g, ''), v = esc(vr).replace(/\\/g, '\\\\').replace(/'/g, '&#39;');
   const ctl = hab ? '' : n ? '<div class="step"><button onclick="ubah(\'' + a + '\',\'' + v + '\',-1)">−</button><span>' + n + '</span><button onclick="ubah(\'' + a + '\',\'' + v + '\',1)"' + (stok > 0 && n >= stok ? ' disabled' : '') + '>+</button></div>'
     : '<div class="step"><button class="add" onclick="ubah(\'' + a + '\',\'' + v + '\',1)">+ Tambah</button></div>';
-  return '<div class="vr"><div class="t">' + (vr ? esc(vr) : esc(p.n)) + '<small>' + rp(harga) + ' · ' + st + '</small></div>' + ctl + '</div>';
+  const vf = vr && p.vf && p.vf[vr] ? '<img class="vf" loading="lazy" src="' + fotoUrl(p.vf[vr], 120) + '" alt="" onclick="fotoVarian(\'' + v + '\')">' : '';
+  return '<div class="vr">' + vf + '<div class="t">' + (vr ? esc(vr) : esc(p.n)) + '<small>' + rp(harga) + ' · ' + st + '</small></div>' + ctl + '</div>';
 }
 function ubah(id, vr, d) {
   const p = byId[id]; if (!p) return;
