@@ -114,7 +114,7 @@ input.nama{width:100%;padding:10px 12px;border:1px solid var(--line);border-radi
 
 <script>
 /* ============ ISI DUA BARIS INI ============ */
-const API_URL = 'https://script.google.com/macros/s/AKfycbzGfPy0FwmhYADY1hy-06A-dvl3Y2FklSo3P4Skyod_a4blKg-Q_Vnf8q-KG4Z1K0lcUA/exec';   // alamat web app Apps Script (yang berakhiran /exec)
+const API_URL = 'https://script.google.com/macros/library/d/129TqYMRU5D0VPJusQY8IwljPooyehZeMAu5pkBZxnk129DuIAYvzjlqy/34';   // alamat web app Apps Script (yang berakhiran /exec)
 const WA      = '6285729246449';                    // nomor WhatsApp toko, diawali 62 tanpa + atau 0 (mis. 6281234567890)
 /* ============================================ */
 const TOKO = 'Kacamata Cheaa Optical';
@@ -143,7 +143,7 @@ async function muat() {
       if (j.error) throw new Error(j.error);
       try { sessionStorage.setItem('kat', JSON.stringify({ t: Date.now(), j: j })); } catch (e) {}
     }
-    siapkan(j.items || []);
+    siapkan(j.items || [], j.ko || []);
   } catch (e) {
     $('#grid').innerHTML = '';
     const el = $('#err');
@@ -151,7 +151,7 @@ async function muat() {
     el.innerHTML = 'Katalog belum bisa dimuat. ' + esc(e.message) + ' <button class="chip" onclick="muat()">Coba lagi</button>';
   }
 }
-function siapkan(items) {
+function siapkan(items, koList) {
   ITEMS = items.map(p => {
     const hs = p.v ? p.v.map(x => x[2]) : [p.h];
     const ada = p.v ? p.v.some(x => x[1] !== 0) : p.s !== 0;
@@ -163,7 +163,9 @@ function siapkan(items) {
   ITEMS.sort((a, b) => (b.ada - a.ada) || a.n.localeCompare(b.n, 'id', { sensitivity: 'base', numeric: true }));
   const c = {};
   ITEMS.forEach(p => { const k = p.k || 'Lainnya'; c[k] = (c[k] || 0) + 1; });
-  KATS = Object.keys(c).sort((a, b) => c[b] - c[a]).map(k => [k, c[k]]);
+  const ko = (koList || []).map(x => String(x).toLowerCase());          // urutan kategori yang diatur pemilik toko
+  const pos = k => { const i = ko.indexOf(k.toLowerCase()); return i < 0 ? 1e9 : i; };
+  KATS = Object.keys(c).sort((a, b) => (pos(a) - pos(b)) || (c[b] - c[a])).map(k => [k, c[k]]);
   // hapus isi keranjang yang barangnya sudah tidak ada
   Object.keys(cart).forEach(k => { const p = byId[cart[k].id]; if (!p) delete cart[k]; });
   renderChips(); filter(); renderBar();
