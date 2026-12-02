@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katalog Kacamata Cheaa Optical</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#c2f6ff">
+<style>
+/* ===== PENGATURAN: isi dua baris di bagian <script> paling bawah (API_URL dan WA) ===== */
+:root{--pink:#fde3ec;--pinkD:#f7b6cc;--blue:#c2f6ff;--blueD:#a9d4f5;--lime:#dcf26b;--limeD:#c9e24a;--ink:#2d2a33;--mut:#7d7585;--line:#ecdfe6;--bg:#fff;--card:#fff;--ok:#2f7d4f;--warn:#b3402a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.35;padding-bottom:84px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+header{background:linear-gradient(135deg,var(--blue),var(--pink));padding:12px 14px 10px;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.brand img{width:44px;height:44px;border-radius:12px;background:#fff}
+.brand b{font-size:17px;display:block;line-height:1.15}
+.brand small{color:#5a5463}
+#q{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;outline:none}
+#q:focus{border-color:var(--blueD);box-shadow:0 0 0 3px #c2f6ff99}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:none;background:#fff;position:sticky;top:112px;z-index:15;border-bottom:1px solid var(--line)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:14px;white-space:nowrap}
+.chip.on{background:var(--blueD);border-color:var(--blueD);color:#123a5c}
+main{padding:12px 14px;max-width:1100px;margin:0 auto}
+.info{color:var(--mut);margin:4px 0 10px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0}
+.card:active{transform:scale(.985)}
+.ph{aspect-ratio:1/1;background:var(--pink);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;color:#fff;position:relative;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .tag{position:absolute;left:8px;top:8px;background:#fff;color:var(--ink);font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
+.ph .tag.habis{background:#fff;color:var(--warn)}
+.body{padding:9px 10px 11px}
+.nm{font-weight:700;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kt{color:var(--mut);font-size:12px;margin-top:2px}
+.pr{margin-top:5px;font-weight:800}
+.sub{color:var(--mut);font-size:12px;margin-top:2px}
+.more{display:block;margin:16px auto;padding:11px 22px;border-radius:999px;border:1px solid var(--limeD);background:var(--lime);font-weight:800}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+/* panel bawah */
+.ov{position:fixed;inset:0;background:#2d2a3366;z-index:40;display:none}
+.ov.on{display:block}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88vh;background:#fff;border-radius:22px 22px 0 0;display:flex;flex-direction:column;max-width:640px;margin:0 auto}
+.sh{padding:14px 16px 8px;display:flex;gap:12px;align-items:flex-start}
+.sh .x{margin-left:auto;border:none;background:var(--pink);width:34px;height:34px;border-radius:50%;font-size:18px;flex:0 0 auto}
+.sh img.big{width:88px;height:88px;border-radius:14px;object-fit:cover;background:var(--pink);flex:0 0 auto}
+.sc{overflow-y:auto;padding:0 16px 16px}
+.vs{border-top:1px solid var(--line)}
+.vr{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.vr .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.vr .t small{display:block;color:var(--mut)}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:17px;font-weight:700;line-height:1}
+.step button.add{width:auto;padding:0 14px;border-radius:999px;border-color:var(--limeD);background:var(--lime);font-size:14px}
+.step span{min-width:20px;text-align:center;font-weight:700}
+.step button:disabled{opacity:.4}
+.vq{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0}
+.habis{color:var(--warn);font-weight:700;font-size:13px}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);display:none}
+#bar button{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:640px;margin:0 auto;padding:13px 18px;border-radius:999px;border:1px solid var(--limeD);background:var(--lime);font-weight:800;font-size:16px}
+.wa{display:block;width:100%;padding:13px;border-radius:999px;border:1px solid var(--limeD);background:var(--lime);font-weight:800;font-size:16px;margin-top:12px}
+.ci{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.ci .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.ci .t small{display:block;color:var(--mut)}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:17px;padding:12px 0 2px}
+input.nama{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-top:8px}
+.note{color:var(--mut);font-size:12px;margin-top:8px}
+.err{background:#fff2ee;color:var(--warn);padding:12px;border-radius:12px;margin:12px 0}
+.skel{height:230px;border-radius:16px;background:linear-gradient(90deg,var(--pink),#fff,var(--blue));background-size:200% 100%;animation:sk 1.4s infinite}
+@keyframes sk{0%{background-position:0 0}100%{background-position:-200% 0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="icon-192.png" alt="" onerror="this.style.display='none'"><div><b id="toko">Kacamata Cheaa Optical</b><small>Katalog online</small></div></div>
+  <input id="q" type="search" placeholder="Cari nama barang atau varian…" autocomplete="off">
+</header>
+<div class="chips" id="chips"></div>
+<main>
+  <div class="info" id="info"></div>
+  <div id="err" class="err" style="display:none"></div>
+  <div class="grid" id="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+  <button class="more" id="more" style="display:none" onclick="lagi()">Tampilkan lebih banyak</button>
+</main>
+
+<div id="bar"><button onclick="bukaKeranjang()"><span id="barN">Keranjang</span><span id="barT"></span></button></div>
+
+<div class="ov" id="ovP" onclick="if(event.target===this)tutup('ovP')"><div class="sheet"><div class="sh"><img class="big" id="pFoto" alt=""><div style="min-width:0"><b id="pNama" style="font-size:17px;overflow-wrap:anywhere"></b><div class="kt" id="pKat"></div><div class="pr" id="pHarga"></div></div><button class="x" onclick="tutup('ovP')" aria-label="Tutup">×</button></div><div class="sc" id="pIsi"></div></div></div>
+
+<div class="ov" id="ovK" onclick="if(event.target===this)tutup('ovK')"><div class="sheet"><div class="sh"><b style="font-size:18px">Keranjang</b><button class="x" onclick="tutup('ovK')" aria-label="Tutup">×</button></div><div class="sc" id="kIsi"></div></div></div>
+
+<script>
+/* ============ ISI DUA BARIS INI ============ */
+const API_URL = 'https://script.google.com/macros/s/AKfycbzGfPy0FwmhYADY1hy-06A-dvl3Y2FklSo3P4Skyod_a4blKg-Q_Vnf8q-KG4Z1K0lcUA/exec';   // alamat web app Apps Script (yang berakhiran /exec)
+const WA      = '6285729246449';                    // nomor WhatsApp toko, diawali 62 tanpa + atau 0 (mis. 6281234567890)
+/* ============================================ */
+const TOKO = 'Kacamata Cheaa Optical';
+const HAL = 40;
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rp = n => 'Rp' + Math.round(n).toLocaleString('id-ID');
+const fotoUrl = (id, w) => 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + (w || 400);
+const WARNA = ['#f7b6cc', '#a9d4f5', '#c9e24a', '#f5c6a5', '#c8b6f0', '#9fdcc6'];
+const norm = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '');
+
+let ITEMS = [], KATS = [], kat = '', cari = '', tampil = HAL, view = [];
+let cart = {};           // kunci "id|varian" -> { id, vr, qty }
+const byId = {};
+
+// ---------- data ----------
+async function muat() {
+  $('#err').style.display = 'none';
+  try {
+    let j = null;
+    try { const c = JSON.parse(sessionStorage.getItem('kat') || 'null'); if (c && Date.now() - c.t < 300000) j = c.j; } catch (e) {}
+    if (!j) {
+      if (!/^https?:\/\//.test(API_URL)) throw new Error('Alamat Apps Script belum diisi di katalog.html (baris API_URL).');
+      const r = await fetch(API_URL + '?katalog=1');
+      j = await r.json();
+      if (j.error) throw new Error(j.error);
+      try { sessionStorage.setItem('kat', JSON.stringify({ t: Date.now(), j: j })); } catch (e) {}
+    }
+    siapkan(j.items || []);
+  } catch (e) {
+    $('#grid').innerHTML = '';
+    const el = $('#err');
+    el.style.display = 'block';
+    el.innerHTML = 'Katalog belum bisa dimuat. ' + esc(e.message) + ' <button class="chip" onclick="muat()">Coba lagi</button>';
+  }
+}
+function siapkan(items) {
+  ITEMS = items.map(p => {
+    const hs = p.v ? p.v.map(x => x[2]) : [p.h];
+    const ada = p.v ? p.v.some(x => x[1] !== 0) : p.s !== 0;
+    const total = p.v ? p.v.reduce((a, x) => a + (x[1] < 0 ? 1e9 : x[1]), 0) : (p.s < 0 ? 1e9 : p.s);
+    return Object.assign(p, { min: Math.min.apply(null, hs), max: Math.max.apply(null, hs), ada: ada, total: total,
+      kunci: norm(p.n + ' ' + (p.k || '') + ' ' + (p.v ? p.v.map(x => x[0]).join(' ') : '')) });
+  });
+  ITEMS.forEach(p => { byId[p.i] = p; });
+  ITEMS.sort((a, b) => (b.ada - a.ada) || a.n.localeCompare(b.n, 'id', { sensitivity: 'base', numeric: true }));
+  const c = {};
+  ITEMS.forEach(p => { const k = p.k || 'Lainnya'; c[k] = (c[k] || 0) + 1; });
+  KATS = Object.keys(c).sort((a, b) => c[b] - c[a]).map(k => [k, c[k]]);
+  // hapus isi keranjang yang barangnya sudah tidak ada
+  Object.keys(cart).forEach(k => { const p = byId[cart[k].id]; if (!p) delete cart[k]; });
+  renderChips(); filter(); renderBar();
+}
+
+// ---------- daftar ----------
+function renderChips() {
+  $('#chips').innerHTML = '<button class="chip ' + (kat === '' ? 'on' : '') + '" data-k="">Semua (' + ITEMS.length + ')</button>' +
+    KATS.map(k => '<button class="chip ' + (kat === k[0] ? 'on' : '') + '" data-k="' + esc(k[0]) + '">' + esc(k[0]) + ' (' + k[1] + ')</button>').join('');
+}
+$('#chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  kat = b.dataset.k; tampil = HAL; renderChips(); filter(); window.scrollTo({ top: 0 });
+});
+let tmr = null;
+$('#q').addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(() => { cari = norm($('#q').value).trim(); tampil = HAL; filter(); }, 180); });
+function filter() {
+  const ws = cari ? cari.split(/\s+/) : [];
+  view = ITEMS.filter(p => (!kat || (p.k || 'Lainnya') === kat) && ws.every(w => p.kunci.indexOf(w) >= 0));
+  render();
+}
+function lagi() { tampil += HAL; render(); }
+function hargaTxt(p) { return p.min === p.max ? rp(p.min) : rp(p.min) + ' – ' + rp(p.max); }
+function stokTag(p) {
+  if (!p.ada) return '<span class="tag habis">Habis</span>';
+  if (p.total >= 1e9) return '<span class="tag">Tersedia</span>';
+  return '<span class="tag">Stok ' + p.total + '</span>';
+}
+function warna(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return WARNA[h % WARNA.length]; }
+function render() {
+  $('#info').textContent = view.length + ' produk' + (kat ? ' · ' + kat : '') + (cari ? ' · “' + $('#q').value.trim() + '”' : '');
+  const l = view.slice(0, tampil);
+  $('#grid').innerHTML = l.length ? l.map(p => {
+    const foto = p.f ? '<img loading="lazy" src="' + fotoUrl(p.f, 400) + '" alt="" onerror="this.remove()">' : '';
+    return '<button class="card" onclick="buka(\'' + esc(p.i) + '\')"><div class="ph" style="background:' + warna(p.n) + '">' + esc(p.n.charAt(0).toUpperCase()) + foto + stokTag(p) +
+      '</div><div class="body"><div class="nm">' + esc(p.n) + '</div>' + (p.k ? '<div class="kt">' + esc(p.k) + '</div>' : '') +
+      '<div class="pr">' + hargaTxt(p) + '</div>' + (p.v ? '<div class="sub">' + p.v.length + ' varian</div>' : '') + '</div></button>';
+  }).join('') : '<div class="empty" style="grid-column:1/-1">'+(ITEMS.length?'Tidak ada produk yang cocok.':'Katalog sedang disiapkan. Silakan kembali lagi nanti.')+'</div>';
+  $('#more').style.display = view.length > tampil ? 'block' : 'none';
+}
+
+// ---------- detail produk ----------
+let pid = null, vq = '';
+function buka(id) {
+  const p = byId[id]; if (!p) return;
+  pid = id; vq = '';
+  $('#pNama').textContent = p.n; $('#pKat').textContent = p.k || ''; $('#pHarga').textContent = hargaTxt(p);
+  const im = $('#pFoto');
+  im.style.display = ''; im.onerror = () => { im.style.display = 'none'; };
+  im.src = p.f ? fotoUrl(p.f, 300) : ''; if (!p.f) im.style.display = 'none';
+  renderVarian();
+  $('#ovP').classList.add('on');
+}
+function renderVarian() {
+  const p = byId[pid]; if (!p) return;
+  let h = '';
+  if (p.v) {
+    if (p.v.length > 8) h += '<input class="vq" id="vq" placeholder="Cari varian (mis. -125)…" value="' + esc(vq) + '" oninput="vq=this.value;renderVarian(true)">';
+    const w = norm(vq).trim().split(/\s+/).filter(Boolean);
+    const l = p.v.map((x, i) => [x, i]).filter(([x]) => w.every(t => norm(x[0]).indexOf(t) >= 0));
+    h += '<div class="vs">' + (l.length ? l.map(([x, i]) => baris(p, x[0], x[1], x[2])).join('') : '<div class="empty">Varian tidak ditemukan.</div>') + '</div>';
+  } else h += '<div class="vs">' + baris(p, '', p.s, p.h) + '</div>';
+  const keep = document.activeElement && document.activeElement.id === 'vq';
+  $('#pIsi').innerHTML = h;
+  if (keep) { const e = $('#vq'); e.focus(); e.setSelectionRange(e.value.length, e.value.length); }
+}
+function kunci(id, vr) { return id + '|' + vr; }
+function baris(p, vr, stok, harga) {
+  const n = (cart[kunci(p.i, vr)] || {}).qty || 0;
+  const hab = stok === 0;
+  const st = hab ? '<span class="habis">Habis</span>' : (stok < 0 ? 'Tersedia' : 'Stok ' + stok);
+  const a = esc(p.i).replace(/'/g, ''), v = esc(vr).replace(/\\/g, '\\\\').replace(/'/g, '&#39;');
+  const ctl = hab ? '' : n ? '<div class="step"><button onclick="ubah(\'' + a + '\',\'' + v + '\',-1)">−</button><span>' + n + '</span><button onclick="ubah(\'' + a + '\',\'' + v + '\',1)"' + (stok > 0 && n >= stok ? ' disabled' : '') + '>+</button></div>'
+    : '<div class="step"><button class="add" onclick="ubah(\'' + a + '\',\'' + v + '\',1)">+ Tambah</button></div>';
+  return '<div class="vr"><div class="t">' + (vr ? esc(vr) : esc(p.n)) + '<small>' + rp(harga) + ' · ' + st + '</small></div>' + ctl + '</div>';
+}
+function ubah(id, vr, d) {
+  const p = byId[id]; if (!p) return;
+  const k = kunci(id, vr);
+  let stok = p.v ? (p.v.find(x => x[0] === vr) || [0, 0])[1] : p.s;
+  const q = ((cart[k] || {}).qty || 0) + d;
+  if (q <= 0) delete cart[k];
+  else if (stok >= 0 && q > stok) return;
+  else cart[k] = { id: id, vr: vr, qty: q };
+  try { localStorage.setItem('kat_cart', JSON.stringify(cart)); } catch (e) {}
+  if ($('#ovP').classList.contains('on')) renderVarian();
+  if ($('#ovK').classList.contains('on')) renderKeranjang();
+  renderBar();
+}
+function tutup(id) { $('#' + id).classList.remove('on'); }
+
+// ---------- keranjang ----------
+function item(k) {
+  const c = cart[k], p = byId[c.id]; if (!p) return null;
+  const h = p.v ? (p.v.find(x => x[0] === c.vr) || [0, 0, 0])[2] : p.h;
+  return { k: k, p: p, vr: c.vr, qty: c.qty, h: h };
+}
+function renderBar() {
+  const l = Object.keys(cart).map(item).filter(Boolean);
+  const n = l.reduce((a, x) => a + x.qty, 0), t = l.reduce((a, x) => a + x.qty * x.h, 0);
+  $('#bar').style.display = n ? 'block' : 'none';
+  $('#barN').textContent = 'Keranjang (' + n + ' barang)'; $('#barT').textContent = rp(t);
+}
+function bukaKeranjang() { renderKeranjang(); $('#ovK').classList.add('on'); }
+function renderKeranjang() {
+  const l = Object.keys(cart).map(item).filter(Boolean);
+  if (!l.length) { $('#kIsi').innerHTML = '<div class="empty">Keranjang masih kosong.</div>'; return; }
+  const t = l.reduce((a, x) => a + x.qty * x.h, 0);
+  $('#kIsi').innerHTML = l.map(x => {
+    const a = esc(x.p.i).replace(/'/g, ''), v = esc(x.vr).replace(/\\/g, '\\\\').replace(/'/g, '&#39;');
+    return '<div class="ci"><div class="t">' + esc(x.p.n) + (x.vr ? ' - ' + esc(x.vr) : '') + '<small>' + rp(x.h) + ' × ' + x.qty + ' = ' + rp(x.h * x.qty) + '</small></div>' +
+      '<div class="step"><button onclick="ubah(\'' + a + '\',\'' + v + '\',-1)">−</button><span>' + x.qty + '</span><button onclick="ubah(\'' + a + '\',\'' + v + '\',1)">+</button></div></div>';
+  }).join('') + '<div class="tot"><span>Total</span><span>' + rp(t) + '</span></div>' +
+    '<input class="nama" id="kNama" maxlength="60" placeholder="Nama Anda (opsional)" value="' + esc(localStorage.getItem('kat_nama') || '') + '">' +
+    '<button class="wa" onclick="kirimWA()">Pesan via WhatsApp</button>' +
+    '<div class="note">Pesanan dikirim ke WhatsApp toko untuk dikonfirmasi. Harga dan stok dapat berubah sewaktu-waktu.</div>';
+}
+function kirimWA() {
+  const l = Object.keys(cart).map(item).filter(Boolean);
+  if (!l.length) return;
+  const nama = ($('#kNama').value || '').trim();
+  try { localStorage.setItem('kat_nama', nama); } catch (e) {}
+  const t = l.reduce((a, x) => a + x.qty * x.h, 0);
+  let m = 'Halo ' + TOKO + ', saya ingin memesan:\n\n' + l.map((x, i) => (i + 1) + '. ' + x.p.n + (x.vr ? ' - ' + x.vr : '') + '\n    ' + x.qty + ' × ' + rp(x.h) + ' = ' + rp(x.h * x.qty)).join('\n') +
+    '\n\nTotal: ' + rp(t) + (nama ? '\nNama: ' + nama : '') + '\n\nApakah barangnya tersedia? Terima kasih.';
+  window.open('https://wa.me/' + WA.replace(/\D/g, '') + '?text=' + encodeURIComponent(m), '_blank');
+}
+
+try { const c = JSON.parse(localStorage.getItem('kat_cart') || '{}'); if (c && typeof c === 'object') cart = c; } catch (e) {}
+muat();
+</script>
+</body>
+</html>
