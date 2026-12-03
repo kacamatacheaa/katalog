@@ -191,8 +191,7 @@ function lagi() { tampil += HAL; render(); }
 function hargaTxt(p) { return p.min === p.max ? rp(p.min) : rp(p.min) + ' – ' + rp(p.max); }
 function stokTag(p) {
   if (!p.ada) return '<span class="tag habis">Habis</span>';
-  if (p.total >= 1e9) return '<span class="tag">Tersedia</span>';
-  return '<span class="tag">Stok ' + p.total + '</span>';
+  return '';      // jumlah stok tidak ditampilkan; hanya penanda Habis
 }
 function warna(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return WARNA[h % WARNA.length]; }
 function render() {
@@ -254,12 +253,12 @@ function kunci(id, vr) { return id + '|' + vr; }
 function baris(p, vr, stok, harga) {
   const n = (cart[kunci(p.i, vr)] || {}).qty || 0;
   const hab = stok === 0;
-  const st = hab ? '<span class="habis">Habis</span>' : (stok < 0 ? 'Tersedia' : 'Stok ' + stok);
+  const st = hab ? ' · <span class="habis">Habis</span>' : '';      // stok tidak ditampilkan; hanya penanda Habis
   const a = esc(p.i).replace(/'/g, ''), v = esc(vr).replace(/\\/g, '\\\\').replace(/'/g, '&#39;');
   const ctl = hab ? '' : n ? '<div class="step"><button onclick="ubah(\'' + a + '\',\'' + v + '\',-1)">−</button><span>' + n + '</span><button onclick="ubah(\'' + a + '\',\'' + v + '\',1)"' + (stok > 0 && n >= stok ? ' disabled' : '') + '>+</button></div>'
     : '<div class="step"><button class="add" onclick="ubah(\'' + a + '\',\'' + v + '\',1)">+ Tambah</button></div>';
   const vf = vr && p.vf && p.vf[vr] ? '<img class="vf" loading="lazy" src="' + fotoUrl(p.vf[vr], 120) + '" alt="" onclick="fotoVarian(\'' + v + '\')">' : '';
-  return '<div class="vr">' + vf + '<div class="t">' + (vr ? esc(vr) : esc(p.n)) + '<small>' + rp(harga) + ' · ' + st + '</small></div>' + ctl + '</div>';
+  return '<div class="vr">' + vf + '<div class="t">' + (vr ? esc(vr) : esc(p.n)) + '<small>' + rp(harga) + st + '</small></div>' + ctl + '</div>';
 }
 function ubah(id, vr, d) {
   const p = byId[id]; if (!p) return;
