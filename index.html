@@ -223,7 +223,7 @@ function renderGal() {
 }
 function fotoKe(i) { gi = i; renderGal(); }
 function geser(d) { gi = (gi + d + gal.length) % gal.length; renderGal(); }
-function zoom() { if (!gal.length) return; $('#zFoto').src = fotoUrl(gal[gi].id, 1400); $('#ovZ').classList.add('on'); }
+function zoom() { if (!gal.length) return; $('#zFoto').src = fotoUrl(gal[gi].id, 1400); bukaOv('ovZ'); }
 function fotoVarian(vr) { const i = gal.findIndex(x => x.l === vr); if (i >= 0) { gi = i; renderGal(); $('#pGal').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }
 function buka(id) {
   const p = byId[id]; if (!p) return;
@@ -234,7 +234,7 @@ function buka(id) {
   gi = 0; renderGal();
   $('#pIsi').parentNode.scrollTop = 0;
   renderVarian();
-  $('#ovP').classList.add('on');
+  bukaOv('ovP');
 }
 function renderVarian() {
   const p = byId[pid]; if (!p) return;
@@ -273,7 +273,20 @@ function ubah(id, vr, d) {
   if ($('#ovK').classList.contains('on')) renderKeranjang();
   renderBar();
 }
-function tutup(id) { $('#' + id).classList.remove('on'); }
+// Tombol kembali HP menutup popup (bukan keluar dari halaman)
+const ovStack = [];
+function bukaOv(id) {
+  const el = $('#' + id);
+  if (!el.classList.contains('on')) { el.classList.add('on'); ovStack.push(id); try { history.pushState({ ov: id }, ''); } catch (e) {} }
+}
+function tutup(id) {
+  const el = $('#' + id); if (!el.classList.contains('on')) return;
+  if (ovStack[ovStack.length - 1] === id) { try { history.back(); return; } catch (e) {} }
+  el.classList.remove('on'); const i = ovStack.indexOf(id); if (i >= 0) ovStack.splice(i, 1);
+}
+window.addEventListener('popstate', () => {
+  const id = ovStack.pop(); if (id) $('#' + id).classList.remove('on');
+});
 
 // ---------- keranjang ----------
 function item(k) {
@@ -287,7 +300,7 @@ function renderBar() {
   $('#bar').style.display = n ? 'block' : 'none';
   $('#barN').textContent = 'Keranjang (' + n + ' barang)'; $('#barT').textContent = rp(t);
 }
-function bukaKeranjang() { renderKeranjang(); $('#ovK').classList.add('on'); }
+function bukaKeranjang() { renderKeranjang(); bukaOv('ovK'); }
 function renderKeranjang() {
   const l = Object.keys(cart).map(item).filter(Boolean);
   if (!l.length) { $('#kIsi').innerHTML = '<div class="empty">Keranjang masih kosong.</div>'; return; }
