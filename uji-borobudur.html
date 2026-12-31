@@ -87,7 +87,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:0 18px;margin:0}dt,dd{margin:
 <style>#bF{flex:0 1 auto;min-width:0;min-height:52px;line-height:1.2;padding:7px 20px;text-align:center}#bF span{display:inline-block}.bar #ur{flex:none;width:122px;min-height:52px}@media(max-width:480px){#bF{flex:1;font-size:15px;padding-inline:10px}}
 .br img{flex:none}.br h1{flex:1 1 0;min-width:0;overflow-wrap:break-word}header nav{flex:none;gap:0}header nav button{padding-inline:7px;white-space:nowrap}@media(max-width:430px){.br h1{font-size:15px!important}header nav button{font-size:15px}}
 .muat{padding-block:30px;text-align:center;color:var(--mut)}.muat[hidden]{display:none}#lagi{display:block;margin:18px auto}.lebar{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:8px;color:var(--ink);text-decoration:none}.lebar:disabled{opacity:.7;cursor:progress}
-.ops button small{display:block;font-weight:400;font-size:13px;color:var(--mut)}.ops button:disabled{background:#f3eff2;color:#857d8b;text-decoration:line-through;cursor:not-allowed}
+.ops button:has(small){padding-block:8px;line-height:1.25}.ops button small{display:block;font-weight:400;font-size:13px;color:var(--mut)}.ops button:disabled{background:#f3eff2;color:#857d8b;text-decoration:line-through;cursor:not-allowed}
 .th{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px}.th button{flex:0 0 58px;height:58px;padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;background:var(--pink)}.th button[aria-pressed=true]{border-color:#2a7fc0}.th img{width:100%;height:100%;object-fit:cover}
 #peta{height:240px;border-radius:14px;margin-top:10px;z-index:0;background:var(--blue)}.pinp i{display:block;width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#d3324f;box-shadow:inset 0 0 0 8px #d3324f,inset 0 0 0 13px #fff}
 .gg{background:#fff2ee;color:var(--warn);border-radius:12px;padding:12px 14px;margin:0 0 12px;font-weight:600}.gg a{display:block;margin-top:8px;color:inherit}.ok{background:var(--lime);border-radius:14px;padding:14px;margin-bottom:12px}.ok b{display:block;font-size:30px;line-height:1.1}
@@ -104,7 +104,7 @@ const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'
 const foto=(id,w)=>'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w'+w;
 const ls={g(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},s(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const WR={Coklat:'#8a5a3a',Abu:'#a3a5ad',Hitam:'#1d1b20',Biru:'#4b83bd',Hijau:'#83a06d',Bening:'#eef9fd'};
-const GUNA={S:'Sehari-hari',A:'Acara',SA:'Sehari-hari & acara'};
+const GUNA={S:'Sehari-hari',A:'Acara',SA:'Sehari-hari dan Acara'};
 const LARIS=[['softlens','Softlens'],['frame','Frame'],['lensa','Lensa'],['sunglasses','Sunglasses'],['polarized','Polarized']];
 const CARA={toko:'Ambil di toko',instan:'Kurir instan',reguler:'Kurir reguler'};
 const HAL=40,MAKS=10;
@@ -139,7 +139,7 @@ const kartu=o=>`<button class="card" data-p="${E(o.i)}"><span class="ph">${o.f?`
 const baris=(jd,ket,l,go)=>l.length?`<section class="sec w"><div class="hd"><div><h2>${jd}</h2>${ket?`<p>${ket}</p>`:''}</div><button class="pill" data-go="${go}">Lihat semua</button></div><div class="row">${l.map(kartu).join('')}</div></section>`:'';
 function beranda(){const P=pilihan.map(i=>ID[i]).filter(o=>o?.ada).slice(0,12);
  const T=LARIS.map(([k,n])=>[n,(laris[k]||[]).map(i=>ID[i]).filter(o=>o?.ada).slice(0,5)]).filter(x=>x[1].length);
- $('jalur').innerHTML=baris('Rekomendasi dari MinCheaa','',P,'')+T.map(([n,l])=>baris((T.length>1?n+' ':'')+'Terlaris Bulan Ini','Penjualan 30 hari terakhir',l,'laku')).join('')}
+ $('jalur').innerHTML=baris('Rekomendasi dari MinCheaa','',P,'')+T.map(([n,l])=>baris((T.length>1?n+' ':'')+'Terlaris Bulan Ini','',l,'laku')).join('')}
 const ukur=(o,m)=>o.v.some(x=>x.l===m&&x.s>0);
 const cocok=o=>{const t=(o.n+' '+(o.d?.w||'')+' '+(o.d?.wk||'')+' '+o.j+' '+(o.j==='Softlens'?'':o.v.map(x=>x.l).join(' '))).toLowerCase(),d=o.d||{};
  return $('q').value.toLowerCase().trim().split(/\s+/).every(x=>t.includes(x))&&(!F.j||o.j===F.j)&&(!F.k||d.wk===F.k)&&(!F.g||(d.g||'').includes(F.g))&&(!F.d||o.dg===F.d)&&(!F.rk||d.rk===F.rk)&&(!F.ka||o.j==='Softlens'&&ukur(o,F.ka))&&(!F.ki||o.j==='Softlens'&&ukur(o,F.ki))};
@@ -164,9 +164,9 @@ function ke(v){if(v===view)return scrollTo(0,0);if(v==='K'){dorong();tampil=HAL;
 function lanjut(){const id=st.pop();if(id)$(id).close();if(view==='B'){tampil=HAL;lihat('K');scrollTo(0,0)}else{abaikan++;history.back()}}
 
 const adaMinus=()=>[...new Set(S.filter(o=>o.j==='Softlens').flatMap(o=>o.v.map(x=>x.l)))].sort((a,b)=>angka(b)-angka(a));
-function filter(){const op=(t,k,l)=>l.length>1?`<p class="lb">${t}</p><div class="ops">`+l.map(([v,n])=>`<button data-f="${k}" data-v="${E(v)}" aria-pressed="${F[k]===String(v)}">${E(n)}</button>`).join('')+'</div>':'';
+function filter(){const op=(t,k,l)=>l.length>1?`<p class="lb">${t}</p><div class="ops">`+l.map(([v,n,t2])=>`<button data-f="${k}" data-v="${E(v)}" aria-pressed="${F[k]===String(v)}">${E(n)}${t2?`<small>${t2}</small>`:''}</button>`).join('')+'</div>':'';
  const sel=(k,t)=>`<label for="f${k}">${t}<select id="f${k}" data-s="${k}"><option value="">Semua</option>${adaMinus().map(m=>`<option${F[k]===m?' selected':''}>${E(m)}</option>`).join('')}</select></label>`,un=f=>[...new Set(S.map(f).filter(Boolean))];
- $('iF').innerHTML=op('Jenis','j',un(o=>o.j).map(x=>[x,x]))+`<p class="lb">Ukuran minus</p><div class="dua">${sel('ka','Mata kanan')}${sel('ki','Mata kiri')}</div><p class="ket">Hanya menampilkan softlens yang ukurannya tersedia.</p>`+op('Warna','k',Object.keys(WR).map(x=>[x,x]))+op('Kegunaan','g',[['S','Sehari-hari'],['A','Acara']])+op('Diameter','d',un(o=>o.dg).sort((a,b)=>a-b).map(x=>[x,'Diameter '+x]))+op('Ring','rk',['Tanpa ring','Tipis','Sedang','Tebal'].map(x=>[x,x]))+'<p class="lb"></p><button class="pill" data-rs>Hapus semua filter</button>'}
+ $('iF').innerHTML=op('Jenis','j',un(o=>o.j).map(x=>[x,x]))+`<p class="lb">Ukuran minus</p><div class="dua">${sel('ka','Mata kanan')}${sel('ki','Mata kiri')}</div><p class="ket">Hanya menampilkan softlens yang ukurannya tersedia.</p>`+op('Warna','k',Object.keys(WR).map(x=>[x,x]))+op('Kegunaan','g',[['S','Sehari-hari','warna natural'],['A','Acara','warna mencolok'],['SA','Sehari-hari dan Acara']])+op('Diameter','d',un(o=>o.dg).sort((a,b)=>a-b).map(x=>[x,'Diameter '+x]))+op('Ring','rk',['Tanpa ring','Tipis','Sedang','Tebal'].map(x=>[x,x]))+'<p class="lb"></p><button class="pill" data-rs>Hapus semua filter</button>'}
 
 /* ---------- detail produk ---------- */
 function lihatP(id){p=ID[id];if(!p)return;const sl=p.j==='Softlens',a=m=>m&&ukur(p,m)?m:'';beda=sl&&!!(F.ka&&F.ki&&F.ka!==F.ki);ka=sl?a(F.ka)||(beda?'':a(F.ki)):'';ki=beda?a(F.ki):'';if(p.v.length===1&&p.v[0].s)ka=p.v[0].l;fp=p.m[0]?.id||'';produk();buka('dP')}
