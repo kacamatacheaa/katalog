@@ -84,7 +84,8 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:0 18px;margin:0}dt,dd{margin:
 <dialog id="dF" aria-labelledby="tF"><div class="top"><h2 id="tF">Filter softlens</h2><button data-x aria-label="Tutup">×</button></div><div class="is" id="iF"></div><div class="kaki"><button class="pill main" data-x id="okF"></button></div></dialog>
 <dialog id="dP" aria-labelledby="tP"><div class="top"><h2 id="tP"></h2><button data-x aria-label="Tutup">×</button></div><div class="is" id="iP"></div><div class="kaki"><p id="pil" aria-live="polite"></p><button class="pill main" id="tam">+ Keranjang</button></div></dialog>
 <dialog id="dK" aria-labelledby="tK"><div class="top"><h2 id="tK">Keranjang</h2><button data-x aria-label="Tutup">×</button></div><div class="is" id="iK"></div></dialog>
-<style>.br img{flex:none}.br h1{flex:1 1 0;min-width:0;overflow-wrap:break-word}header nav{flex:none;gap:0}header nav button{padding-inline:7px;white-space:nowrap}@media(max-width:430px){.br h1{font-size:15px!important}header nav button{font-size:15px}}
+<style>#bF{flex:0 1 auto;min-width:0;min-height:52px;line-height:1.2;padding:7px 20px;text-align:center}#bF span{display:inline-block}.bar #ur{flex:none;width:122px;min-height:52px}@media(max-width:480px){#bF{flex:1;font-size:15px;padding-inline:10px}}
+.br img{flex:none}.br h1{flex:1 1 0;min-width:0;overflow-wrap:break-word}header nav{flex:none;gap:0}header nav button{padding-inline:7px;white-space:nowrap}@media(max-width:430px){.br h1{font-size:15px!important}header nav button{font-size:15px}}
 .muat{padding-block:30px;text-align:center;color:var(--mut)}.muat[hidden]{display:none}#lagi{display:block;margin:18px auto}.lebar{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:8px;color:var(--ink);text-decoration:none}.lebar:disabled{opacity:.7;cursor:progress}
 .ops button small{display:block;font-weight:400;font-size:13px;color:var(--mut)}.ops button:disabled{background:#f3eff2;color:#857d8b;text-decoration:line-through;cursor:not-allowed}
 .th{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px}.th button{flex:0 0 58px;height:58px;padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;background:var(--pink)}.th button[aria-pressed=true]{border-color:#2a7fc0}.th img{width:100%;height:100%;object-fit:cover}
@@ -135,9 +136,10 @@ const br=k=>{const a=k.indexOf('|'),o=ID[k.slice(0,a)],vr=k.slice(a+1);return{o,
 const unit=o=>o.j!=='Softlens'?'barang':o.sat?'botol':'pasang';
 const mulaiH=o=>(o.hx>o.h?'Mulai ':'')+rp(o.h);
 const kartu=o=>`<button class="card" data-p="${E(o.i)}"><span class="ph">${o.f?`<img src="${foto(o.f,400)}" alt="Foto ${E(o.s)}" loading="lazy">`:''}${o.ada?'':'<em>Habis</em>'}</span><div><b>${E(o.s)}</b>${o.d?`<small>${E(o.d.w)}</small><small>${[o.d.dia&&'D'+o.d.dia,o.d.mp].filter(Boolean).map(E).join(' · ')}</small>`:`<small>${E(o.j)}</small>`}<strong>${mulaiH(o)}</strong></div></button>`;
-const baris=(jd,ket,l,go)=>l.length?`<section class="sec w"><div class="hd"><div><h2>${jd}</h2><p>${ket}</p></div><button class="pill" data-go="${go}">Lihat semua</button></div><div class="row">${l.map(kartu).join('')}</div></section>`:'';
+const baris=(jd,ket,l,go)=>l.length?`<section class="sec w"><div class="hd"><div><h2>${jd}</h2>${ket?`<p>${ket}</p>`:''}</div><button class="pill" data-go="${go}">Lihat semua</button></div><div class="row">${l.map(kartu).join('')}</div></section>`:'';
 function beranda(){const P=pilihan.map(i=>ID[i]).filter(o=>o?.ada).slice(0,12);
- $('jalur').innerHTML=baris('Pilihan Cheaa','Dipilih langsung oleh toko',P,'')+LARIS.map(([k,n])=>{const l=(laris[k]||[]).map(i=>ID[i]).filter(o=>o?.ada).slice(0,5);return baris(l.length+' '+n+' terlaris','Penjualan 30 hari terakhir',l,'laku')}).join('')+baris('Softlens terbaru','Baru masuk katalog',S.filter(o=>o.j==='Softlens'&&o.ada).sort((a,b)=>b.u-a.u).slice(0,8),'baru')}
+ const T=LARIS.map(([k,n])=>[n,(laris[k]||[]).map(i=>ID[i]).filter(o=>o?.ada).slice(0,5)]).filter(x=>x[1].length);
+ $('jalur').innerHTML=baris('Rekomendasi dari MinCheaa','',P,'')+T.map(([n,l])=>baris((T.length>1?n+' ':'')+'Terlaris Bulan Ini','Penjualan 30 hari terakhir',l,'laku')).join('')}
 const ukur=(o,m)=>o.v.some(x=>x.l===m&&x.s>0);
 const cocok=o=>{const t=(o.n+' '+(o.d?.w||'')+' '+(o.d?.wk||'')+' '+o.j+' '+(o.j==='Softlens'?'':o.v.map(x=>x.l).join(' '))).toLowerCase(),d=o.d||{};
  return $('q').value.toLowerCase().trim().split(/\s+/).every(x=>t.includes(x))&&(!F.j||o.j===F.j)&&(!F.k||d.wk===F.k)&&(!F.g||(d.g||'').includes(F.g))&&(!F.d||o.dg===F.d)&&(!F.rk||d.rk===F.rk)&&(!F.ka||o.j==='Softlens'&&ukur(o,F.ka))&&(!F.ki||o.j==='Softlens'&&ukur(o,F.ki))};
@@ -147,7 +149,7 @@ function daftar(){const l=S.filter(cocok).sort((a,b)=>b.ada-a.ada||URUT[$('ur').
  $('grid').innerHTML=l.slice(0,tampil).map(kartu).join('')||'<div class="kos">Belum ada produk yang cocok dengan pilihan ini.<br><button class="pill" data-rs>Hapus semua filter</button></div>';
  $('lagi').hidden=l.length<=tampil;$('jm').textContent=l.length+' produk'+(F.ka||F.ki?' dengan minus tersedia':'');$('okF').textContent='Lihat '+l.length+' produk';
  const nm={j:F.j,k:F.k,g:F.g&&GUNA[F.g],d:F.d&&'Diameter '+F.d,rk:F.rk&&(F.rk==='Tanpa ring'?F.rk:'Ring '+F.rk.toLowerCase()),ka:F.ka&&'Kanan '+F.ka,ki:F.ki&&'Kiri '+F.ki},a=Object.keys(nm).filter(x=>nm[x]);
- $('bF').textContent=a.length?`Filter (${a.length})`:'Filter';
+ $('bF').innerHTML=a.length?`Ubah filter (${a.length})`:'<span>Bingung Mau Softlens Apa?</span> <span>Klik Di Sini</span>';
  $('akt').innerHTML=a.map(x=>`<button data-un="${x}" aria-label="Hapus filter ${E(nm[x])}">${E(nm[x])} ×</button>`).join('')}
 function lihat(v){view=v;$('vB').hidden=v!=='B';$('vK').hidden=v!=='K';$('nB').toggleAttribute('aria-current',v==='B');$('nK').toggleAttribute('aria-current',v==='K');if(v==='K')daftar()}
 /* tombol kembali HP menutup jendela, bukan keluar halaman */
