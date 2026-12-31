@@ -120,7 +120,7 @@ function siap(j){
  S=(j.items||[]).map(x=>{const j0=kel(x.k),v=(x.v||[['',x.s,x.h]]).map(a=>({r:a[0],l:label(a[0]),s:a[1]<0?MAKS:Math.min(MAKS,a[1]),h:a[2]}));
   if(j0==='Softlens')v.sort((a,b)=>angka(b.l)-angka(a.l));
   const hs=v.map(a=>a.h),m=(x.g||[]).map(id=>({id,l:''}));Object.entries(x.vf||{}).forEach(([l,id])=>m.push({id,l}));if(!m.length&&x.f)m.push({id:x.f,l:''});
-  return{i:x.i,n:x.n,s:j0==='Softlens'?x.n.replace(/\s+D\d[\d.]*\s*(\(Satuan\))?.*$/i,'').trim()||x.n:x.n,j:j0,f:x.f,m,v,h:Math.min(...hs),hx:Math.max(...hs),ada:v.some(a=>a.s>0),d:x.d||null,mb:!!x.mb,u:x.u||0,sat:!!x.d?.sat}});
+  return{i:x.i,n:x.n,s:j0==='Softlens'?x.n.replace(/\s+D\d[\d.]*\s*(\(Satuan\))?.*$/i,'').trim()||x.n:x.n,j:j0,f:x.f,m,v,h:Math.min(...hs),hx:Math.max(...hs),ada:v.some(a=>a.s>0),d:x.d||null,/* 14.2 s.d. 14.8 digabung ke 14 */dg:j0==='Softlens'?String(Math.floor(x.d?.dia||+(x.k.match(/Diameter (\d+)/i)||[])[1]||0)||''):'',mb:!!x.mb,u:x.u||0,sat:!!x.d?.sat}});
  ID=Object.fromEntries(S.map(o=>[o.i,o]));laris=j.laris||{};pilihan=j.pilihan||[];
  for(const k in cart){const{o,x}=br(k);if(!o||!x||!x.s)delete cart[k];else cart[k]=Math.min(cart[k],x.s)}
  simpan()}
@@ -140,13 +140,13 @@ function beranda(){const P=pilihan.map(i=>ID[i]).filter(o=>o?.ada).slice(0,12);
  $('jalur').innerHTML=baris('Pilihan Cheaa','Dipilih langsung oleh toko',P,'')+LARIS.map(([k,n])=>{const l=(laris[k]||[]).map(i=>ID[i]).filter(o=>o?.ada).slice(0,5);return baris(l.length+' '+n+' terlaris','Penjualan 30 hari terakhir',l,'laku')}).join('')+baris('Softlens terbaru','Baru masuk katalog',S.filter(o=>o.j==='Softlens'&&o.ada).sort((a,b)=>b.u-a.u).slice(0,8),'baru')}
 const ukur=(o,m)=>o.v.some(x=>x.l===m&&x.s>0);
 const cocok=o=>{const t=(o.n+' '+(o.d?.w||'')+' '+(o.d?.wk||'')+' '+o.j+' '+(o.j==='Softlens'?'':o.v.map(x=>x.l).join(' '))).toLowerCase(),d=o.d||{};
- return $('q').value.toLowerCase().trim().split(/\s+/).every(x=>t.includes(x))&&(!F.j||o.j===F.j)&&(!F.k||d.wk===F.k)&&(!F.g||(d.g||'').includes(F.g))&&(!F.d||String(d.dia)===F.d)&&(!F.rk||d.rk===F.rk)&&(!F.ka||o.j==='Softlens'&&ukur(o,F.ka))&&(!F.ki||o.j==='Softlens'&&ukur(o,F.ki))};
+ return $('q').value.toLowerCase().trim().split(/\s+/).every(x=>t.includes(x))&&(!F.j||o.j===F.j)&&(!F.k||d.wk===F.k)&&(!F.g||(d.g||'').includes(F.g))&&(!F.d||o.dg===F.d)&&(!F.rk||d.rk===F.rk)&&(!F.ka||o.j==='Softlens'&&ukur(o,F.ka))&&(!F.ki||o.j==='Softlens'&&ukur(o,F.ki))};
 const rank=o=>{for(const k in laris){const i=laris[k].indexOf(o.i);if(i>=0)return i}return 99};
 const URUT={laku:(a,b)=>rank(a)-rank(b)||(a.j!=='Softlens')-(b.j!=='Softlens')||a.n.localeCompare(b.n,'id'),baru:(a,b)=>b.u-a.u,murah:(a,b)=>a.h-b.h||a.n.localeCompare(b.n,'id'),mahal:(a,b)=>b.hx-a.hx||a.n.localeCompare(b.n,'id')};
 function daftar(){const l=S.filter(cocok).sort((a,b)=>b.ada-a.ada||URUT[$('ur').value](a,b));
  $('grid').innerHTML=l.slice(0,tampil).map(kartu).join('')||'<div class="kos">Belum ada produk yang cocok dengan pilihan ini.<br><button class="pill" data-rs>Hapus semua filter</button></div>';
  $('lagi').hidden=l.length<=tampil;$('jm').textContent=l.length+' produk'+(F.ka||F.ki?' dengan minus tersedia':'');$('okF').textContent='Lihat '+l.length+' produk';
- const nm={j:F.j,k:F.k,g:F.g&&GUNA[F.g],d:F.d&&'D'+F.d,rk:F.rk&&(F.rk==='Tanpa ring'?F.rk:'Ring '+F.rk.toLowerCase()),ka:F.ka&&'Kanan '+F.ka,ki:F.ki&&'Kiri '+F.ki},a=Object.keys(nm).filter(x=>nm[x]);
+ const nm={j:F.j,k:F.k,g:F.g&&GUNA[F.g],d:F.d&&'Diameter '+F.d,rk:F.rk&&(F.rk==='Tanpa ring'?F.rk:'Ring '+F.rk.toLowerCase()),ka:F.ka&&'Kanan '+F.ka,ki:F.ki&&'Kiri '+F.ki},a=Object.keys(nm).filter(x=>nm[x]);
  $('bF').textContent=a.length?`Filter (${a.length})`:'Filter';
  $('akt').innerHTML=a.map(x=>`<button data-un="${x}" aria-label="Hapus filter ${E(nm[x])}">${E(nm[x])} ×</button>`).join('')}
 function lihat(v){view=v;$('vB').hidden=v!=='B';$('vK').hidden=v!=='K';$('nB').toggleAttribute('aria-current',v==='B');$('nK').toggleAttribute('aria-current',v==='K');if(v==='K')daftar()}
@@ -164,7 +164,7 @@ function lanjut(){const id=st.pop();if(id)$(id).close();if(view==='B'){tampil=HA
 const adaMinus=()=>[...new Set(S.filter(o=>o.j==='Softlens').flatMap(o=>o.v.map(x=>x.l)))].sort((a,b)=>angka(b)-angka(a));
 function filter(){const op=(t,k,l)=>l.length>1?`<p class="lb">${t}</p><div class="ops">`+l.map(([v,n])=>`<button data-f="${k}" data-v="${E(v)}" aria-pressed="${F[k]===String(v)}">${E(n)}</button>`).join('')+'</div>':'';
  const sel=(k,t)=>`<label for="f${k}">${t}<select id="f${k}" data-s="${k}"><option value="">Semua</option>${adaMinus().map(m=>`<option${F[k]===m?' selected':''}>${E(m)}</option>`).join('')}</select></label>`,un=f=>[...new Set(S.map(f).filter(Boolean))];
- $('iF').innerHTML=op('Jenis','j',un(o=>o.j).map(x=>[x,x]))+`<p class="lb">Ukuran minus</p><div class="dua">${sel('ka','Mata kanan')}${sel('ki','Mata kiri')}</div><p class="ket">Hanya menampilkan softlens yang ukurannya tersedia.</p>`+op('Warna','k',Object.keys(WR).map(x=>[x,x]))+op('Kegunaan','g',[['S','Sehari-hari'],['A','Acara']])+op('Diameter','d',un(o=>o.d?.dia).sort((a,b)=>a-b).map(x=>[String(x),'D'+x]))+op('Ring','rk',['Tanpa ring','Tipis','Sedang','Tebal'].map(x=>[x,x]))+'<p class="lb"></p><button class="pill" data-rs>Hapus semua filter</button>'}
+ $('iF').innerHTML=op('Jenis','j',un(o=>o.j).map(x=>[x,x]))+`<p class="lb">Ukuran minus</p><div class="dua">${sel('ka','Mata kanan')}${sel('ki','Mata kiri')}</div><p class="ket">Hanya menampilkan softlens yang ukurannya tersedia.</p>`+op('Warna','k',Object.keys(WR).map(x=>[x,x]))+op('Kegunaan','g',[['S','Sehari-hari'],['A','Acara']])+op('Diameter','d',un(o=>o.dg).sort((a,b)=>a-b).map(x=>[x,'Diameter '+x]))+op('Ring','rk',['Tanpa ring','Tipis','Sedang','Tebal'].map(x=>[x,x]))+'<p class="lb"></p><button class="pill" data-rs>Hapus semua filter</button>'}
 
 /* ---------- detail produk ---------- */
 function lihatP(id){p=ID[id];if(!p)return;const sl=p.j==='Softlens',a=m=>m&&ukur(p,m)?m:'';beda=sl&&!!(F.ka&&F.ki&&F.ka!==F.ki);ka=sl?a(F.ka)||(beda?'':a(F.ki)):'';ki=beda?a(F.ki):'';if(p.v.length===1&&p.v[0].s)ka=p.v[0].l;fp=p.m[0]?.id||'';produk();buka('dP')}
