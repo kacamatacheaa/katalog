@@ -84,8 +84,10 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:0 18px;margin:0}dt,dd{margin:
 <div id="kb" hidden><button class="pill main" id="bK"><span id="kn"></span><span id="kt"></span></button></div>
 <dialog id="dF" aria-labelledby="tF"><div class="top"><h2 id="tF">Filter softlens</h2><button data-x aria-label="Tutup">×</button></div><div class="is" id="iF"></div><div class="kaki"><button class="pill main" data-x id="okF"></button></div></dialog>
 <dialog id="dP" aria-labelledby="tP"><div class="top"><h2 id="tP"></h2><button data-x aria-label="Tutup">×</button></div><div class="is" id="iP"></div><div class="kaki"><p id="pil" aria-live="polite"></p><button class="pill main" id="tam">+ Keranjang</button></div></dialog>
+<dialog id="dS" aria-labelledby="tS"><div class="dsi"><i aria-hidden="true">✓</i><h2 id="tS">Barang berhasil dimasukkan ke keranjang</h2><p id="iS"></p><button class="pill main lebar" id="co">Checkout</button><button class="pill lebar" data-x>+ Lanjut belanja</button></div></dialog>
 <dialog id="dK" aria-labelledby="tK"><div class="top"><h2 id="tK">Keranjang</h2><button data-x aria-label="Tutup">×</button></div><div class="is" id="iK"></div></dialog>
-<style>.bar{flex-wrap:wrap}#bA{min-height:52px;padding:6px 20px;line-height:1.2;text-align:center}#bA[hidden]{display:none}#bA small{display:block;font-weight:400;font-size:13px;color:var(--mut)}#bA[aria-pressed=true]{background:#a9d3f7;border-color:#2a7fc0}@media(max-width:640px){#bA{flex:1 0 100%}}
+<style>.dsi{padding:24px 16px calc(20px + env(safe-area-inset-bottom));text-align:center}.dsi i{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--lime);font-style:normal;font-weight:800;font-size:28px;margin-bottom:12px}.dsi h2{font-size:20px;line-height:1.25}.dsi p{color:var(--mut);margin:6px 0 14px}
+.bar{flex-wrap:wrap}#bA{min-height:52px;padding:6px 20px;line-height:1.2;text-align:center}#bA[hidden]{display:none}#bA small{display:block;font-weight:400;font-size:13px;color:var(--mut)}#bA[aria-pressed=true]{background:#a9d3f7;border-color:#2a7fc0}@media(max-width:640px){#bA{flex:1 0 100%}}
 #vK{scroll-margin-top:124px;padding-top:14px;padding-bottom:26px}.cari .hero,.cari #jalur{display:none}
 #bF{flex:0 1 auto;min-width:0;min-height:52px;line-height:1.2;padding:7px 20px;text-align:center}#bF span{display:inline-block}.bar #ur{flex:none;width:122px;min-height:52px}@media(max-width:480px){#bF{flex:1;font-size:15px;padding-inline:10px}}
 .br img{flex:none}.br h1{flex:1 1 0;min-width:0;overflow-wrap:break-word}header nav{flex:none;gap:0}header nav button{padding-inline:7px;white-space:nowrap}@media(max-width:430px){.br h1{font-size:15px!important}header nav button{font-size:15px}}
@@ -192,7 +194,7 @@ function pilih(){const m=isi(),sl=p.j==='Softlens';$('tam').hidden=!p.ada;let t=
  if(m){let n=0,h=0;m.forEach((q,x)=>{n+=q;h+=q*x.h});t=(sl?beda?`Kanan ${ka}, kiri ${ki}`:p.v.length>1?`Kanan kiri ${ka}`:ka:ka)+(ka?' · ':'')+n+' '+unit(p)+' · '+rp(h)}
  else t=!p.ada?'Sedang habis':beda?'Pilih minus kanan dan kiri':sl?'Pilih ukuran minus dulu':'Pilih salah satu dulu';$('pil').textContent=t}
 function tambah(){const m=isi();if(!m)return pilih();for(const[x,q]of m)if((cart[kunci(p,x)]||0)+q>x.s){$('pil').textContent=`${x.l||p.s} sudah mencapai batas yang tersedia`;return}
- if(!Object.keys(cart).length||Object.keys(cart).length+m.size<=20){m.forEach((q,x)=>cart[kunci(p,x)]=(cart[kunci(p,x)]||0)+q);if(beda&&ka!==ki)rl[p.i]=[ka,ki];simpan();berubah();ker();ganti('dK')}else $('pil').textContent='Keranjang paling banyak 20 macam barang'}
+ if(!Object.keys(cart).length||Object.keys(cart).length+m.size<=20){m.forEach((q,x)=>cart[kunci(p,x)]=(cart[kunci(p,x)]||0)+q);if(beda&&ka!==ki)rl[p.i]=[ka,ki];simpan();berubah();bar();$('iS').textContent=p.s+' · '+$('pil').textContent;ganti('dS')}else $('pil').textContent='Keranjang paling banyak 20 macam barang'}
 
 /* ---------- keranjang ---------- */
 const simpan=()=>{ls.s('kat_cart2_'+WA,cart);ls.s('kat_rl_'+WA,rl)};
@@ -227,7 +229,7 @@ function ker(){const l=isiK(),y=$('dK').scrollTop;if(sukses){$('tK').textContent
  ${U.bayar==='transfer'?`<p class="lb">Bank tujuan</p><div class="ops">${BANK.map(b=>`<button data-bk="${b}" aria-pressed="${U.bank===b}">${b}</button>`).join('')}</div>${er('bank','Pilih bank dulu.')}`:''}
  ${U.bayar&&U.bayar!=='toko'?`<p class="ket">${U.bayar==='qris'?'Kode QRIS':'Nomor rekening'} kami kirim lewat WhatsApp setelah pesananmu kami terima.</p>`:''}
  <form id="fv"><label class="lb" for="nv" style="display:block">Kode voucher</label><div class="vr"><input id="nv" autocomplete="off" autocapitalize="characters" maxlength="20" value="${E(vc.t||vc.k)}"><button class="pill" id="bv"></button></div><p class="ket" id="vh" aria-live="polite"></p></form>
- <div id="ttl"></div>${gagal?`<div class="gg" role="alert">${E(gagal.t)}${gagal.wa?`<a href="${E(gagal.wa)}" target="_blank" rel="noopener">Kirim lewat WhatsApp tanpa nomor pesanan</a>`:''}</div>`:''}<p class="ket" style="margin:0 0 10px">Cek lagi warna dan ukuran minusnya. Salah pesan tidak bisa diretur.</p><button class="pill main lebar" id="wa"${kirim?' disabled':''}>${kirim?'Menyimpan pesanan…':gagal?'Coba lagi':'Pesan via WhatsApp'}</button><button class="pill lebar" data-lj>+ Lanjut belanja</button>`;
+ <div id="ttl"></div>${gagal?`<div class="gg" role="alert">${E(gagal.t)}${gagal.wa?`<a href="${E(gagal.wa)}" target="_blank" rel="noopener">Kirim lewat WhatsApp tanpa nomor pesanan</a>`:''}</div>`:''}<p class="ket" style="margin:0 0 10px">Cek lagi warna dan ukuran minusnya. Salah pesan tidak bisa diretur.</p><button class="pill main lebar" id="wa"${kirim?' disabled':''}>${kirim?'Menyimpan pesanan…':gagal?'Coba lagi':'Pesan via WhatsApp'}</button>`;
  segar();if($('slot'))pasangPeta();$('dK').scrollTop=y}
 
 /* ---------- peta ---------- */
@@ -280,7 +282,7 @@ document.addEventListener('click',e=>{if(e.target.tagName==='DIALOG')return tutu
  else if(d.by){U.bayar=d.by;salah=[];ker()}
  else if(d.bk){U.bank=d.bk;salah=[];ker()}
  else if('lj'in d){if(sukses){sukses=null;ls.s('kat_sukses_'+WA,null)}tutup()}
- else switch(b.id){case'wa':pesan();break;case'lok':lokasi();break;case'lagi':tampil+=HAL;daftar();break;case'bA':{const n=F.j!=='Aksesoris';F=F0();if(n)F.j='Aksesoris';$('q').value='';cari();tampil=HAL;daftar();keDaftar();break}case'bF':filter();buka('dF');break;case'bK':ker();buka('dK');break;case'tam':tambah()}});
+ else switch(b.id){case'wa':pesan();break;case'lok':lokasi();break;case'lagi':tampil+=HAL;daftar();break;case'bA':{const n=F.j!=='Aksesoris';F=F0();if(n)F.j='Aksesoris';$('q').value='';cari();tampil=HAL;daftar();keDaftar();break}case'bF':filter();buka('dF');break;case'bK':ker();buka('dK');break;case'co':ker();ganti('dK');break;case'tam':tambah()}});
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id!=='fv')return;if(vc.k){nV++;vc={k:'',pot:0,s:'',p:''};$('nv').value='';return segar()}const k=$('nv').value.trim().toUpperCase();if(!k){vc={k:'',pot:0,s:'',p:'Isi kode voucher dulu.'};return segar()}cekV(k)});
 document.addEventListener('change',e=>{const s=e.target.dataset?.s;if(s){F[s]=e.target.value;tampil=HAL;daftar()}else if(e.target.id==='ur'){tampil=HAL;daftar()}});
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){tampil=HAL;cari();daftar();scrollTo(0,0);return}
