@@ -39,7 +39,7 @@ h2{font-size:21px;line-height:1.2;margin:0}p{margin:0}
 .br{display:flex;align-items:center;gap:10px;margin-bottom:10px}.br img{width:42px;height:42px;border-radius:12px;background:#fff}.br h1{font-size:17px;line-height:1.15;margin:0}
 nav{display:flex;gap:6px;margin-left:auto}nav button{border:0;background:none;min-height:44px;padding:0 8px;font-weight:700;border-bottom:3px solid transparent}nav button[aria-current]{border-color:var(--ink)}
 #q{width:100%;min-height:46px;padding:0 16px;border:1px solid var(--blueD);border-radius:999px;background:#fff}</style>
-<p style="background:#8a2b12;color:#fff;margin:0;padding:8px 14px;text-align:center;font-weight:700">Halaman uji Magelang · pesanan masuk ke POS</p><header><div class="w"><div class="br"><img src="/katalog/icon-192.png" alt=""><h1>Kacamata Cheaa Optical Magelang</h1><nav aria-label="Halaman"><button id="nB">Beranda</button><button id="nK">Katalog</button></nav></div>
+<p style="background:#8a2b12;color:#fff;margin:0;padding:8px 14px;text-align:center;font-weight:700">Halaman uji Magelang · pesanan masuk ke POS</p><header><div class="w"><div class="br"><img src="/katalog/icon-192.png" alt=""><h1>Kacamata Cheaa Optical Magelang</h1></div>
 <input id="q" type="search" placeholder="Cari nama atau warna" aria-label="Cari softlens" autocomplete="off"></div></header>
 
 <style>.hero{background:var(--pink);padding:24px 0}.hero h2{font-size:32px;line-height:1.08;margin:0 0 8px;text-wrap:balance}.hero p{color:#554d5c;max-width:34em}
@@ -51,9 +51,10 @@ nav{display:flex;gap:6px;margin-left:auto}nav button{border:0;background:none;mi
 .inf{background:var(--blue);margin-top:26px;padding:26px 0}.inf h2{margin-bottom:10px}
 details{background:#fff;border-radius:14px;margin-top:8px;padding:0 14px}summary{min-height:50px;display:flex;align-items:center;font-weight:700;cursor:pointer;list-style:none}summary::after{content:"+";margin-left:auto;font-size:22px}details[open] summary::after{content:"\2212"}details ol,details ul{margin:0;padding:0 0 14px 20px}details p{padding-bottom:14px}.draf{color:var(--warn);font-size:14px}
 .alm{margin-top:18px;font-size:15px}</style>
-<main id="vB">
+<main>
 <section class="hero"><div class="w"><h2>Temukan softlens yang cocok untuk matamu</h2><p>Pilih warna, lalu cek langsung minus yang tersedia.</p><div class="wr" id="wr"></div></div></section>
 <p class="w muat" id="muat" role="status"></p><div id="jalur"></div>
+<section id="vK" class="w" aria-label="Semua produk" hidden><div class="bar"><button class="pill main" id="bF">Filter</button><select id="ur" aria-label="Urutkan"><option value="laku">Terlaris</option><option value="baru">Terbaru</option><option value="murah">Termurah</option><option value="mahal">Termahal</option></select></div><div class="akt" id="akt"></div><p class="jm" id="jm" aria-live="polite"></p><div class="grid" id="grid"></div><button class="pill main" id="lagi" hidden>Tampilkan lebih banyak</button></section>
 <section class="inf"><div class="w"><h2>Sebelum memesan</h2>
 <details><summary>Cara pesan</summary><ol><li>Pilih softlens dan ukuran minus kanan kiri.</li><li>Masukkan ke keranjang, lalu isi nama, nomor WhatsApp, cara menerima, dan metode pembayaran.</li><li>Tekan Pesan via WhatsApp, lalu kirim pesannya.</li><li>Kami cek pesanan, lalu membalas dengan nomor rekening atau QRIS sesuai pilihanmu.</li></ol></details>
 <details><summary>Aturan retur</summary><p>Softlens yang sudah dibeli hanya bisa diretur jika:</p><ul><li>ada cacat produksi, misalnya lensa sobek atau terasa mengganjal saat dipakai; atau</li><li>barang yang kami kirim tidak sesuai pesanan.</li></ul><p>Salah pilih ukuran, salah pilih warna, atau berubah pikiran tidak bisa diretur, walaupun barang masih segel. Mohon cek lagi pesanan sebelum membayar.</p><p><b>Syarat retur:</b></p><ul><li>Wajib menyertakan video unboxing yang utuh, direkam sejak paket masih tersegel sampai masalahnya terlihat.</li><li>Lensa dan kemasan lengkap disimpan sampai klaim selesai.</li><li>Diajukan paling lambat 1x24 jam sejak barang diterima, sesuai status pengiriman kurir.</li></ul><p><b>Penggantian:</b></p><ul><li>Setelah klaim disetujui, uang kembali seharga barang.</li><li>Barang tidak perlu dikirim balik. Untuk produk tertentu kami dapat memintanya kembali, dengan ongkos kirim ditanggung toko.</li></ul><p><b>Ambil di toko:</b> cek dan coba softlens bersama karyawan kami sebelum dibawa pulang. Tidak perlu video unboxing.</p><p>Kalau mata terasa mengganjal, perih, atau merah, segera lepas softlens dan hubungi kami.</p></details>
@@ -64,7 +65,7 @@ details{background:#fff;border-radius:14px;margin-top:8px;padding:0 14px}summary
 <style>.bar{display:flex;gap:8px;padding:12px 0}.bar select{flex:1;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 14px;background:#fff;font-weight:700}
 .akt{display:flex;flex-wrap:wrap;gap:6px}.akt button{border:0;background:var(--blue);border-radius:999px;min-height:36px;padding:0 12px;font-size:14px;font-weight:700}
 .jm{color:var(--mut);font-size:14px;margin:8px 0 10px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}.kos{grid-column:1/-1;text-align:center;padding:36px 10px;color:var(--mut)}.kos button{margin-top:12px;color:var(--ink)}</style>
-<main id="vK" class="w" hidden><div class="bar"><button class="pill main" id="bF">Filter</button><select id="ur" aria-label="Urutkan"><option value="laku">Terlaris</option><option value="baru">Terbaru</option><option value="murah">Termurah</option><option value="mahal">Termahal</option></select></div><div class="akt" id="akt"></div><p class="jm" id="jm" aria-live="polite"></p><div class="grid" id="grid"></div><button class="pill main" id="lagi" hidden>Tampilkan lebih banyak</button></main>
+
 
 <style>#kb{position:fixed;inset:auto 0 0;z-index:25;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}#kb button{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:620px;margin:auto;min-height:50px}
 dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:620px;max-height:90dvh;border-radius:22px 22px 0 0;color:inherit;background:#fff;overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:#2d2a3380}
@@ -84,7 +85,8 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:0 18px;margin:0}dt,dd{margin:
 <dialog id="dF" aria-labelledby="tF"><div class="top"><h2 id="tF">Filter softlens</h2><button data-x aria-label="Tutup">×</button></div><div class="is" id="iF"></div><div class="kaki"><button class="pill main" data-x id="okF"></button></div></dialog>
 <dialog id="dP" aria-labelledby="tP"><div class="top"><h2 id="tP"></h2><button data-x aria-label="Tutup">×</button></div><div class="is" id="iP"></div><div class="kaki"><p id="pil" aria-live="polite"></p><button class="pill main" id="tam">+ Keranjang</button></div></dialog>
 <dialog id="dK" aria-labelledby="tK"><div class="top"><h2 id="tK">Keranjang</h2><button data-x aria-label="Tutup">×</button></div><div class="is" id="iK"></div></dialog>
-<style>#bF{flex:0 1 auto;min-width:0;min-height:52px;line-height:1.2;padding:7px 20px;text-align:center}#bF span{display:inline-block}.bar #ur{flex:none;width:122px;min-height:52px}@media(max-width:480px){#bF{flex:1;font-size:15px;padding-inline:10px}}
+<style>#vK{scroll-margin-top:124px;padding-top:14px;padding-bottom:26px}.cari .hero,.cari #jalur{display:none}
+#bF{flex:0 1 auto;min-width:0;min-height:52px;line-height:1.2;padding:7px 20px;text-align:center}#bF span{display:inline-block}.bar #ur{flex:none;width:122px;min-height:52px}@media(max-width:480px){#bF{flex:1;font-size:15px;padding-inline:10px}}
 .br img{flex:none}.br h1{flex:1 1 0;min-width:0;overflow-wrap:break-word}header nav{flex:none;gap:0}header nav button{padding-inline:7px;white-space:nowrap}@media(max-width:430px){.br h1{font-size:15px!important}header nav button{font-size:15px}}
 .muat{padding-block:30px;text-align:center;color:var(--mut)}.muat[hidden]{display:none}#lagi{display:block;margin:18px auto}.lebar{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:8px;color:var(--ink);text-decoration:none}.lebar:disabled{opacity:.7;cursor:progress}
 .ops button:has(small){padding-block:8px;line-height:1.25}.ops button small{display:block;font-weight:400;font-size:13px;color:var(--mut)}.ops button:disabled{background:#f3eff2;color:#857d8b;text-decoration:line-through;cursor:not-allowed}
@@ -109,8 +111,8 @@ const LARIS=[['softlens','Softlens'],['frame','Frame'],['lensa','Lensa'],['sungl
 const CARA={toko:'Ambil di toko',instan:'Kurir instan',reguler:'Kurir reguler'};
 /* metode pembayaran; urutan bank sama dengan kasir */
 const BANK=['BCA','Mandiri','BRI','Jenius'];
-const HAL=40,MAKS=10;
-let S=[],ID={},laris={},pilihan=[],F={},tampil=HAL,view='B',p=null,fp='',beda=false,ka='',ki='',cart={},rl={},salah=[];
+const HAL=20,MAKS=10;
+let S=[],ID={},laris={},pilihan=[],F={},tampil=HAL,p=null,fp='',beda=false,ka='',ki='',cart={},rl={},salah=[];
 const F0=()=>({j:'',k:'',g:'',d:'',rk:'',ka:'',ki:''});F=F0();
 const U={nama:'',wa:'',cara:'',alamat:'',pin:null,bayar:'',bank:'',...(ls.g('kat_diri')||{})};
 let mb={n:'',d:0,s:''},vc={k:'',pot:0,s:'',p:''},kirim=false,gagal=null,sukses=null;
@@ -131,17 +133,17 @@ async function muat(baru){let j=null;if(!baru)try{const c=JSON.parse(sessionStor
  if(!j){const r=await fetch(API_URL+'?katalog=1');j=await r.json();if(j.error)throw Error(j.error);try{sessionStorage.setItem('kat2_'+WA,JSON.stringify({t:Date.now(),j}))}catch{}}
  siap(j)}
 async function kirimApi(b){const c=new AbortController,t=setTimeout(()=>c.abort(),45000);try{const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b),signal:c.signal});return await r.json()}finally{clearTimeout(t)}}
-async function mulai(){$('muat').hidden=false;$('muat').textContent='Memuat softlens…';try{await muat();$('muat').hidden=true;beranda();lihat(view);bar()}catch{$('muat').innerHTML='Katalog belum bisa dimuat. <button class="pill" data-ulang>Coba lagi</button>'}}
+async function mulai(){$('muat').hidden=false;$('muat').textContent='Memuat softlens…';try{await muat();$('muat').hidden=true;beranda();$('vK').hidden=false;daftar();bar()}catch{$('muat').innerHTML='Katalog belum bisa dimuat. <button class="pill" data-ulang>Coba lagi</button>'}}
 
 /* ---------- tampilan ---------- */
 const br=k=>{const a=k.indexOf('|'),o=ID[k.slice(0,a)],vr=k.slice(a+1);return{o,vr,x:o?.v.find(y=>y.r===vr)}};
 const unit=o=>o.j!=='Softlens'?'barang':o.sat?'botol':'pasang';
 const mulaiH=o=>(o.hx>o.h?'Mulai ':'')+rp(o.h);
 const kartu=o=>`<button class="card" data-p="${E(o.i)}"><span class="ph">${o.f?`<img src="${foto(o.f,400)}" alt="Foto ${E(o.s)}" loading="lazy">`:''}${o.ada?'':'<em>Habis</em>'}</span><div><b>${E(o.s)}</b>${o.d?`<small>${E(o.d.w)}</small><small>${[o.d.dia&&'D'+o.d.dia,o.d.mp].filter(Boolean).map(E).join(' · ')}</small>`:`<small>${E(o.j)}</small>`}<strong>${mulaiH(o)}</strong></div></button>`;
-const baris=(jd,ket,l,go)=>l.length?`<section class="sec w"><div class="hd"><div><h2>${jd}</h2>${ket?`<p>${ket}</p>`:''}</div><button class="pill" data-go="${go}">Lihat semua</button></div><div class="row">${l.map(kartu).join('')}</div></section>`:'';
+const baris=(jd,ket,l)=>l.length?`<section class="sec w"><div class="hd"><div><h2>${jd}</h2>${ket?`<p>${ket}</p>`:''}</div></div><div class="row">${l.map(kartu).join('')}</div></section>`:'';
 function beranda(){const P=pilihan.map(i=>ID[i]).filter(o=>o?.ada).slice(0,12);
  const T=LARIS.map(([k,n])=>[n,(laris[k]||[]).map(i=>ID[i]).filter(o=>o?.ada).slice(0,5)]).filter(x=>x[1].length);
- $('jalur').innerHTML=baris('Rekomendasi dari MinCheaa','',P,'')+T.map(([n,l])=>baris((T.length>1?n+' ':'')+'Terlaris Bulan Ini','',l,'laku')).join('')}
+ $('jalur').innerHTML=baris('Rekomendasi dari MinCheaa','',P)+T.map(([n,l])=>baris((T.length>1?n+' ':'')+'Terlaris Bulan Ini','',l)).join('')}
 const ukur=(o,m)=>o.v.some(x=>x.l===m&&x.s>0);
 const cocok=o=>{const t=(o.n+' '+(o.d?.w||'')+' '+(o.d?.wk||'')+' '+o.j+' '+(o.j==='Softlens'?'':o.v.map(x=>x.l).join(' '))).toLowerCase(),d=o.d||{};
  return $('q').value.toLowerCase().trim().split(/\s+/).every(x=>t.includes(x))&&(!F.j||o.j===F.j)&&(!F.k||d.wk===F.k)&&(!F.g||(d.g||'').includes(F.g))&&(!F.d||o.dg===F.d)&&(!F.rk||d.rk===F.rk)&&(!F.ka||o.j==='Softlens'&&ukur(o,F.ka))&&(!F.ki||o.j==='Softlens'&&ukur(o,F.ki))};
@@ -153,17 +155,16 @@ function daftar(){const l=S.filter(cocok).sort((a,b)=>b.ada-a.ada||URUT[$('ur').
  const nm={j:F.j,k:F.k,g:F.g&&GUNA[F.g],d:F.d&&'Diameter '+F.d,rk:F.rk&&(F.rk==='Tanpa ring'?F.rk:'Ring '+F.rk.toLowerCase()),ka:F.ka&&'Kanan '+F.ka,ki:F.ki&&'Kiri '+F.ki},a=Object.keys(nm).filter(x=>nm[x]);
  $('bF').innerHTML=a.length?`Ubah filter (${a.length})`:'<span>Bingung Mau Softlens Apa?</span> <span>Klik Di Sini</span>';
  $('akt').innerHTML=a.map(x=>`<button data-un="${x}" aria-label="Hapus filter ${E(nm[x])}">${E(nm[x])} ×</button>`).join('')}
-function lihat(v){view=v;$('vB').hidden=v!=='B';$('vK').hidden=v!=='K';$('nB').toggleAttribute('aria-current',v==='B');$('nK').toggleAttribute('aria-current',v==='K');if(v==='K')daftar()}
+const keDaftar=()=>$('vK').scrollIntoView();
+const cari=()=>document.body.classList.toggle('cari',!!$('q').value.trim());
 /* tombol kembali HP menutup jendela, bukan keluar halaman */
-let st=[],abaikan=0;
+let st=[];try{history.scrollRestoration='manual'}catch{}
 const dorong=()=>{try{history.pushState({k:1},'')}catch{}};
 function buka(id){if(st.includes(id))return;st.push(id);$(id).showModal();$(id).scrollTop=0;dorong()}
 function tutup(){if(st.length)history.back()}
 function ganti(id){const l=st.pop();if(l)$(l).close();else dorong();st.push(id);$(id).showModal();$(id).scrollTop=0}
-addEventListener('popstate',()=>{if(abaikan){abaikan--;return}const id=st.pop();if(id)$(id).close();else if(view==='K')lihat('B')});
+addEventListener('popstate',()=>{const id=st.pop();if(id)$(id).close();if(id==='dF')keDaftar()});
 document.addEventListener('cancel',e=>{e.preventDefault();tutup()},true);
-function ke(v){if(v===view)return scrollTo(0,0);if(v==='K'){dorong();tampil=HAL;lihat('K');scrollTo(0,0)}else{history.back();scrollTo(0,0)}}
-function lanjut(){const id=st.pop();if(id)$(id).close();if(view==='B'){tampil=HAL;lihat('K');scrollTo(0,0)}else{abaikan++;history.back()}}
 
 const adaMinus=()=>[...new Set(S.filter(o=>o.j==='Softlens').flatMap(o=>o.v.map(x=>x.l)))].sort((a,b)=>angka(b)-angka(a));
 function filter(){const op=(t,k,l)=>l.length>1?`<p class="lb">${t}</p><div class="ops">`+l.map(([v,n,t2])=>`<button data-f="${k}" data-v="${E(v)}" aria-pressed="${F[k]===String(v)}">${E(n)}${t2?`<small>${t2}</small>`:''}</button>`).join('')+'</div>':'';
@@ -261,13 +262,12 @@ async function pesan(){if(kirim)return;const kr=U.cara==='reguler';salah=[!U.nam
  ker();$('iK').querySelector('.gg')?.scrollIntoView({block:'center'})}
 
 /* ---------- tombol ---------- */
-const rs=()=>{F=F0();$('q').value='';tampil=HAL;if(st.includes('dF'))filter();daftar()};
+const rs=()=>{F=F0();$('q').value='';cari();tampil=HAL;if(st.includes('dF'))filter();daftar()};
 document.addEventListener('click',e=>{if(e.target.tagName==='DIALOG')return tutup();const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if('x'in d)tutup();
  else if('ulang'in d)mulai();
  else if(d.p)lihatP(d.p);
- else if(d.w){F=F0();F.k=d.w;ke('K')}
- else if('go'in d){F=F0();$('ur').value=d.go||'laku';ke('K')}
+ else if(d.w){F=F0();F.k=d.w;tampil=HAL;daftar();keDaftar()}
  else if('rs'in d)rs();
  else if(d.un){F[d.un]='';daftar()}
  else if(d.f){const t=$('dF').scrollTop;F[d.f]=F[d.f]===d.v?'':d.v;tampil=HAL;filter();daftar();$('dF').scrollTop=t}
@@ -278,11 +278,11 @@ document.addEventListener('click',e=>{if(e.target.tagName==='DIALOG')return tutu
  else if(d.cr){U.cara=d.cr;if(U.cara!=='toko'&&U.bayar==='toko')U.bayar='';salah=[];ker()}
  else if(d.by){U.bayar=d.by;salah=[];ker()}
  else if(d.bk){U.bank=d.bk;salah=[];ker()}
- else if('lj'in d){if(sukses){sukses=null;ls.s('kat_sukses_'+WA,null)}lanjut()}
- else switch(b.id){case'wa':pesan();break;case'lok':lokasi();break;case'lagi':tampil+=HAL;daftar();break;case'bF':filter();buka('dF');break;case'bK':ker();buka('dK');break;case'nB':ke('B');break;case'nK':F=F0();ke('K');break;case'tam':tambah()}});
+ else if('lj'in d){if(sukses){sukses=null;ls.s('kat_sukses_'+WA,null)}tutup()}
+ else switch(b.id){case'wa':pesan();break;case'lok':lokasi();break;case'lagi':tampil+=HAL;daftar();break;case'bF':filter();buka('dF');break;case'bK':ker();buka('dK');break;case'tam':tambah()}});
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id!=='fv')return;if(vc.k){nV++;vc={k:'',pot:0,s:'',p:''};$('nv').value='';return segar()}const k=$('nv').value.trim().toUpperCase();if(!k){vc={k:'',pot:0,s:'',p:'Isi kode voucher dulu.'};return segar()}cekV(k)});
 document.addEventListener('change',e=>{const s=e.target.dataset?.s;if(s){F[s]=e.target.value;tampil=HAL;daftar()}else if(e.target.id==='ur'){tampil=HAL;daftar()}});
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){tampil=HAL;if(view!=='K'){dorong();lihat('K')}else daftar();return}
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){tampil=HAL;cari();daftar();scrollTo(0,0);return}
  const k={nn:'nama',nw:'wa',na:'alamat'}[t.id];if(!k)return;U[k]=t.value;const r=t.nextElementSibling;if(r?.classList.contains('er'))r.remove();salah=salah.filter(x=>x!==k);if(k==='wa'){cekMb();if(vc.k||vc.p){nV++;vc={k:'',t:vc.t,pot:0,s:'',p:vc.k?'Nomor WA berubah. Tekan Pakai lagi.':''}}segar()}});
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.style.visibility='hidden'},true);
 
